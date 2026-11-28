@@ -86,6 +86,7 @@ main { isolation: isolate; }
 @keyframes environment-out { to { opacity: 0; } }
 
 .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 721px) { .mode-grid:has(> :nth-child(5)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .mode-card, .activity-card { text-align: left; position: relative; isolation: isolate; min-width: 0; }
 .mode-card { min-height: 230px; padding: 20px; border-radius: 20px; display: flex; flex-direction: column; justify-content: end; border: 1px solid #ffffff2b; overflow: hidden; transition: flex 380ms var(--ease), border-color 240ms ease; }
 .mode-card:is(:hover, :focus-visible) { border-color: var(--art-hue); }
@@ -427,6 +428,7 @@ dialog::backdrop { background: #050a14bb; }
   .start-intro p { max-width: 34ch; }
   .resume { bottom: calc(100% + 9px); min-height: 31px; }
   .mode-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode-grid > :nth-child(5):last-child { grid-column: 1 / -1; }
   .mode-card { min-height: 0; height: 146px; border-radius: 16px; padding: 12px; }
   .mode-card strong { font-size: 25px; }
   .mode-card .feel { font-size: 13px; }
@@ -494,6 +496,7 @@ dialog::backdrop { background: #050a14bb; }
    mood cards that grow with the available height. Short phones keep the compact rule below. */
 @media (max-width: 720px) {
   .mode-card { height: clamp(146px, calc((100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 2), 280px); }
+  .mode-grid:has(> :nth-child(5)) .mode-card { height: clamp(112px, calc((100dvh - 312px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) / 3), 200px); }
   .hero-visual { min-height: 0; --portal-size: min(100%, 50dvh); }
   .player-stage { padding-top: 8px; }
   .player-stage:not(.signal-on) .visual-tools,

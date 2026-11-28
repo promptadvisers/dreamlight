@@ -3,6 +3,7 @@ const MODES = [
   { key: "relax", name: "Relax", feel: "Exhale", hue: "#F472B6", secondary: "#A78BFA", tint: "rgba(244, 114, 182, .16)", focal: "74% 38%" },
   { key: "sleep", name: "Sleep", feel: "Drift off", hue: "#9DB4FF", secondary: "#CBD5E1", tint: "rgba(157, 180, 255, .14)", focal: "88% 28%" },
   { key: "meditate", name: "Meditate", feel: "Be here", hue: "#FBBF24", secondary: "#FB923C", tint: "rgba(251, 191, 36, .16)", focal: "78% 58%" },
+  { key: "build", name: "Build", feel: "Ship it", hue: "#A7E8A1", secondary: "#F59E6C", tint: "rgba(167, 232, 161, .16)", focal: "50% 42%" },
 ];
 
 const ACTIVITIES = [
@@ -34,6 +35,8 @@ const ACTIVITIES = [
     feel: "5.5 Hz Theta · Singing bowls", queue: ["saffron_sanctuary", "midnight_tide"] },
   { mode: "meditate", key: "breathwork", name: "Breathwork", minutes: 10, breath: true,
     feel: "6 Hz Theta · Ocean and chimes", queue: ["midnight_tide"] },
+  { mode: "build", key: "vibe_coding", name: "Vibe Coding", minutes: 0,
+    feel: "18 Hz Beta · Crisp plucks", queue: ["vibe_coding"] },
 ];
 
 const TIMER_PRESETS = Object.freeze([10, 15, 20, 25, 30, 45, 50, 60, 90]);

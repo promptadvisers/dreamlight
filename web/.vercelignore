@@ -1,0 +1,5 @@
+# The one hour tracks total 2 GB, over Vercel's upload cap. Ship only the short previews.
+audio/*
+!audio/26_vibe_coding_beta_18hz_preview.mp3
+.env*
+.vercel

@@ -5,6 +5,7 @@ Examples:
     python -m generators list
     python -m generators render --track cobalt_lattice
     python -m generators render --all-new --workers 6
+    python -m generators render --track vibe_coding --duration 20
     python -m generators covers --only-missing
     python -m generators tracks-json
     python -m generators verify --report reports/render-report.md
@@ -293,9 +294,9 @@ def main(argv: list[str] | None = None):
             return
 
         if args.all_new:
-            slugs = [t["slug"] for t in TRACKS if t["slug"] not in EXISTING_SLUGS]
+            slugs = [t["slug"] for t in TRACKS if t["slug"] not in EXISTING_SLUGS and not t.get("preview")]
         elif args.all:
-            slugs = [t["slug"] for t in TRACKS if t["engine"] != "dna"]
+            slugs = [t["slug"] for t in TRACKS if t["engine"] != "dna" and not t.get("preview")]
         else:
             parser.error("Specify --track <slug>, --all-new, or --all")
 
@@ -318,9 +319,10 @@ def main(argv: list[str] | None = None):
 
     if args.cmd == "verify":
         audio_dir = Path(args.audio_dir)
-        print(f"Verifying {len(TRACKS)} tracks in {audio_dir}...", flush=True)
+        full_length = [t for t in TRACKS if not t.get("preview")]  # previews are not 1-hour renders
+        print(f"Verifying {len(full_length)} tracks in {audio_dir}...", flush=True)
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
-            results = list(ex.map(lambda t: verify_audio_file(t, audio_dir / t["filename"]), TRACKS))
+            results = list(ex.map(lambda t: verify_audio_file(t, audio_dir / t["filename"]), full_length))
         for r in results:
             tag = "NEW" if r.get("is_new") else "v1 "
             if not r.get("exists"):

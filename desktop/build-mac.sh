@@ -11,7 +11,7 @@ R="$OUT/Contents/Resources"; rm -f "$R/default_app.asar" "$R/electron.icns"; mkd
 cp main.js menubar.js composio.js meeting-autoplay.js player-preload.js tray-preload.js tray.html "$R/app/"
 cp assets/trayTemplate.png assets/trayTemplate@2x.png assets/icon-1024.png "$R/app/assets/"
 printf '{"name":"dreamlight","productName":"Dreamlight","version":"1.0.0","main":"main.js"}' > "$R/app/package.json"
-rsync -a "$D/web/" "$R/web/"
+rsync -a --exclude '.*' "$D/web/" "$R/web/"
 cp assets/icon.icns "$R/Dreamlight.icns"
 P="$OUT/Contents/Info.plist"
 for kv in "CFBundleName Dreamlight" "CFBundleDisplayName Dreamlight" "CFBundleIdentifier app.dreamlight.focus" "CFBundleIconFile Dreamlight.icns" "CFBundleShortVersionString 1.0.0" "CFBundleVersion 1.0.0" "LSApplicationCategoryType public.app-category.music"; do

@@ -1427,6 +1427,54 @@ TRACKS: list[dict[str, Any]] = [
             ],
         },
     },
+    # =========================================================================
+    # BUILD MOOD: short instrumental preview (render with --duration 20)
+    # =========================================================================
+    {
+        "slug": "vibe_coding",
+        "filename": "26_vibe_coding_beta_18hz_preview.mp3",
+        "cover": "covers/vibe_coding.png",
+        "coverLoop": "covers/loops/vibe_coding.mp4",
+        "title": "Vibe Coding",
+        "subtitle": "Crisp Plucks for Shipping",
+        "category": "build",
+        "mood": "deep work",
+        "band": "18 Hz Beta",
+        "beatHz": 18.0,
+        "binaural": "200.0 Hz L / 218.0 Hz R (Δ18 Hz)",
+        "binauralL": 200.0,
+        "binauralR": 218.0,
+        "bpm": 112,
+        "key": "D Dorian",
+        "description": "Crisp plucked arpeggios over light hats and a soft kick, with an 18 Hz beta difference for building. A 20-second preview.",
+        "palette": ["#A7E8A1", "#F59E6C", "#F5F1E4"],
+        "cover_motif": "hex",
+        "movementsCount": 1,
+        "preview": True,
+        "visual": {
+            "archetype": "synapse_grid",
+            "motionSpeed": 1.22,
+            "breathPattern": [4, 2, 4, 2],
+            "breathLabel": "4 · 2 · 4 · 2 Ship Mode",
+            "particleStyle": "sparks",
+            "glowBias": 1.08,
+            "geometry": 6,
+        },
+        "engine": "pack2",
+        "render_config": {
+            "style": "pluck_build",
+            "bpm": 112.0, "beat_hz": 18.0, "binaural_l_hz": 200.0, "binaural_r_hz": 218.0,
+            "binaural_gain": 0.046, "am_hz": 18.0, "am_depth": 0.16,
+            "reverb_dur": 2.2, "reverb_bright": 1.25, "seed": 2618,
+            "movements": [
+                {"pad_brightness": 0.60, "arp_density": 0.92, "mod_scale": 1.0,
+                 "chords": [(38, [50, 57, 60, 64, 65], [62, 64, 65, 69, 71, 72, 76]),  # Dm9
+                            (43, [55, 59, 62, 64, 69], [62, 64, 67, 69, 71, 74, 76]),  # G6/9
+                            (36, [48, 55, 59, 62, 64], [60, 62, 64, 67, 71, 72, 76]),  # Cmaj9
+                            (45, [57, 60, 64, 67, 71], [60, 64, 67, 69, 71, 72, 76])]},# Am9
+            ],
+        },
+    },
 ]
 
 TRACKS_BY_SLUG: dict[str, dict[str, Any]] = {t["slug"]: t for t in TRACKS}

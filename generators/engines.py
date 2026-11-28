@@ -4,8 +4,8 @@ Unified synthesis engines for all 25 Dreamlight tracks.
 Supports:
   - BinauralFocusEngine ("suite")
   - Pack2Engine ("pack2": driving, lofi, lofi_sun, organic, kalimba_organic,
-                 crystalline, minimal_tech, felt_piano, hearth, sanctuary,
-                 lullaby_delta, delta, deep_organ)
+                 crystalline, minimal_tech, pluck_build, felt_piano, hearth,
+                 sanctuary, lullaby_delta, delta, deep_organ)
   - DreamlightFocusEngine ("dreamlight")
   - HelixDNAEngine ("dna")
 Includes fast integrated-LUFS calibration so every rendered track matches the
@@ -378,6 +378,8 @@ class Pack2Engine:
         self.beat_sec = 60.0 / self.bpm
         self.bar_sec = 4.0 * self.beat_sec
         self.rng = np.random.default_rng(self.cfg["seed"])
+        # Hour-long renders keep their slow lead-in; short previews (< 60s) compress it.
+        self.lead_in = min(1.0, duration_sec / 60.0)
 
         self.total_samples = int(round(duration_sec * SR))
         self.bars_per_block = max(4, int(round(16.0 / self.bar_sec)))
@@ -396,7 +398,7 @@ class Pack2Engine:
             "delta": 540.0, "deep_organ": 420.0, "lullaby_delta": 560.0,
             "sanctuary": 680.0, "hearth": 780.0, "felt_piano": 820.0,
             "lofi": 880.0, "lofi_sun": 960.0, "minimal_tech": 980.0,
-            "crystalline": 1350.0,
+            "crystalline": 1350.0, "pluck_build": 1280.0,
         }
         dark_hi = dark_map.get(self.style, 340.0)
         open_hi = open_map.get(self.style, 1080.0)
@@ -449,6 +451,8 @@ class Pack2Engine:
                 self.kick_cache[key] = synthesize_kick(SR, duration=0.40, f_end=key, tau=0.115)
             elif self.style == "minimal_tech":
                 self.kick_cache[key] = synthesize_kick(SR, duration=0.35, f_end=key, tau=0.078, f_start=128.0)
+            elif self.style == "pluck_build":
+                self.kick_cache[key] = synthesize_kick(SR, duration=0.30, f_end=key, tau=0.062, f_start=104.0)
             else:
                 self.kick_cache[key] = synthesize_kick(SR, duration=0.38, f_end=key, tau=0.088)
         return self.kick_cache[key]
@@ -494,7 +498,7 @@ class Pack2Engine:
                 pad_dry[i0:i1] += synth_hearth_harp_pad(t_seg, pad_ms, self.beat_sec) * win[:, None]
             elif self.style == "deep_organ":
                 pad_dry[i0:i1] += synth_deep_organ_drone(t_seg, pad_ms) * win[:, None]
-            elif self.style in ("crystalline", "minimal_tech"):
+            elif self.style in ("crystalline", "minimal_tech", "pluck_build"):
                 pad_dry[i0:i1] += render_chord_pad(t_seg, pad_ms, (1.0, 0.36, 0.18, 0.09, 0.035)) * win[:, None]
             else:
                 pad_dry[i0:i1] += synth_bowed_drone(t_seg, pad_ms) * win[:, None]
@@ -540,7 +544,7 @@ class Pack2Engine:
                 pos = int(round(b_time * SR)) - start_sample
                 if pos < 0 or pos >= n_samples:
                     continue
-                intro_r = min(1.0, max(0.0, (b_time - 3.0) / 10.0))
+                intro_r = min(1.0, max(0.0, (b_time - 3.0 * self.lead_in) / (10.0 * self.lead_in)))
                 outro_r = min(1.0, max(0.0, (self.duration_sec - 26.0 - b_time) / 18.0)) if self.duration_sec > 60 else 1.0
                 env_m = intro_r * outro_r
                 if env_m <= 1e-4:
@@ -574,6 +578,11 @@ class Pack2Engine:
                         hit_gain = 0.72
                     elif step8 == 4:
                         hit_gain = 0.52
+                elif self.style == "pluck_build":
+                    if step8 == 0:
+                        hit_gain = 0.66
+                    elif step8 == 5:
+                        hit_gain = 0.38
 
                 if hit_gain > 0:
                     end_p = pos + len(kick)
@@ -599,7 +608,7 @@ class Pack2Engine:
             for s_idx in range(max(0, first_step), last_step + 1):
                 s_time = s_idx * step_sec
                 pos = int(round(s_time * SR)) - start_sample
-                if pos < 0 or pos >= n_samples or s_time < 5.0:
+                if pos < 0 or pos >= n_samples or s_time < 5.0 * self.lead_in:
                     continue
                 if self.duration_sec > 60.0 and s_time > self.duration_sec - 24.0:
                     continue
@@ -624,6 +633,10 @@ class Pack2Engine:
                     note = synth_kalimba_note(SR, midi_to_hz(midi_n), dur=dur, vel=vel)
                 elif self.style in ("felt_piano", "hearth"):
                     note = synth_pluck_note(SR, midi_to_hz(midi_n), dur=1.25, vel=vel * 0.78, fm_index=0.22, decay_fast=0.38)
+                elif self.style == "pluck_build":
+                    # Octave-up answers on the off steps keep the line bright and crisp
+                    lift = 12 if step_in_bar in (2, 5, 6) else 0
+                    note = synth_pluck_note(SR, midi_to_hz(midi_n + lift), dur=0.70, vel=vel * 0.86, fm_index=1.15, decay_fast=0.13)
                 elif self.style == "organic":
                     note = synth_handpan_note(SR, midi_to_hz(midi_n), dur=1.4, vel=vel)
                 else:
@@ -651,6 +664,15 @@ class Pack2Engine:
             t_16 = np.mod(t, self.beat_sec * 0.25)
             hat = 0.25 + 0.75 * np.exp(-t_16 / 0.030)
             tex_mix = tex_hi * hat[:, None] * (0.078 if self.style == "driving" else 0.062)
+        elif self.style == "pluck_build":
+            t_8 = np.mod(t, self.beat_sec * 0.5)
+            off = (np.floor(t / (self.beat_sec * 0.5)) % 2.0) == 1.0
+            hat = np.exp(-t_8 / 0.022) * np.where(off, 1.0, 0.55)
+            t_2beat = np.mod(t, self.beat_sec * 2.0)
+            rim_t = np.maximum(0.0, t_2beat - self.beat_sec)
+            rim = np.where(t_2beat >= self.beat_sec, np.exp(-rim_t / 0.028), 0.0)
+            gate = np.clip((t - 3.0 * self.lead_in) / (10.0 * self.lead_in), 0.0, 1.0)
+            tex_mix = (tex_hi * hat[:, None] * 0.085 + (tex_lo * 0.50 + tex_hi * 0.50) * rim[:, None] * 0.070) * gate[:, None]
         elif self.style == "lofi":
             t_2bar = np.mod(t, self.beat_sec * 2.0)
             snare_t = np.maximum(0.0, t_2bar - self.beat_sec)
@@ -698,6 +720,9 @@ class Pack2Engine:
         elif self.style == "minimal_tech":
             ambient_bus = pad_shaped * 0.140 + arp_total * 0.125 + reverb_wet * 0.120 + tex_mix * 1.15
             low_bus = perc_dry * 0.310 + sub_dry * 0.275
+        elif self.style == "pluck_build":
+            ambient_bus = pad_shaped * 0.085 + arp_total * 0.260 + reverb_wet * 0.100 + tex_mix
+            low_bus = perc_dry * 0.170 + sub_dry * 0.095
         elif self.style in ("lofi", "lofi_sun"):
             ambient_bus = pad_shaped * 0.150 + arp_total * 0.062 + reverb_wet * 0.118 + tex_mix
             low_bus = perc_dry * 0.240 + sub_dry * 0.195

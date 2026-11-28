@@ -1,12 +1,14 @@
 {
  "modes": {
   "loops": [
+   "build",
    "focus",
    "meditate",
    "relax",
    "sleep"
   ],
   "posters": [
+   "build",
    "focus",
    "meditate",
    "relax",
@@ -28,6 +30,7 @@
    "recharge",
    "study",
    "unwind",
+   "vibe_coding",
    "wind_down"
   ],
   "posters": [
@@ -44,6 +47,7 @@
    "recharge",
    "study",
    "unwind",
+   "vibe_coding",
    "wind_down"
   ]
  }

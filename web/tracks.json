@@ -1050,6 +1050,48 @@
       "sizeMb": 82.4,
       "url": "audio/24_deep_trench_delta_1_5hz_1hr.mp3",
       "coverLoop": "covers/loops/deep_trench.mp4"
+    },
+    {
+      "id": "track-26",
+      "slug": "vibe_coding",
+      "filename": "26_vibe_coding_beta_18hz_preview.mp3",
+      "cover": "covers/vibe_coding.png",
+      "title": "Vibe Coding",
+      "subtitle": "Crisp Plucks for Shipping",
+      "category": "build",
+      "mood": "deep work",
+      "band": "18 Hz Beta",
+      "beatHz": 18.0,
+      "binaural": "200.0 Hz L / 218.0 Hz R (Δ18 Hz)",
+      "binauralL": 200.0,
+      "binauralR": 218.0,
+      "bpm": 112,
+      "key": "D Dorian",
+      "description": "Crisp plucked arpeggios over light hats and a soft kick, with an 18 Hz beta difference for building. A 20-second preview.",
+      "palette": [
+        "#A7E8A1",
+        "#F59E6C",
+        "#F5F1E4"
+      ],
+      "movementsCount": 1,
+      "visual": {
+        "archetype": "synapse_grid",
+        "motionSpeed": 1.22,
+        "breathPattern": [
+          4,
+          2,
+          4,
+          2
+        ],
+        "breathLabel": "4 · 2 · 4 · 2 Ship Mode",
+        "particleStyle": "sparks",
+        "glowBias": 1.08,
+        "geometry": 6
+      },
+      "duration": 20.0,
+      "sizeMb": 0.5,
+      "url": "audio/26_vibe_coding_beta_18hz_preview.mp3",
+      "coverLoop": "covers/loops/vibe_coding.mp4"
     }
   ]
 }
