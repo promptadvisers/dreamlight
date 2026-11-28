@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Download Dreamlight's 25 one-hour tracks (about 2.2 GB) into web/audio.
+"""Download Dreamlight's 26 one-hour tracks (about 2.2 GB) into web/audio.
 
 Uses only the Python standard library, so it works on macOS, Windows and Linux
 without the GitHub CLI. Files that are already complete are skipped, so you can
 stop it and run it again.
 
-    python3 get_music.py              # all 25 tracks
+    python3 get_music.py              # all 26 tracks
     python3 get_music.py --only 3     # just the first 3 (quick test)
 """
 from __future__ import annotations

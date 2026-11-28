@@ -5,7 +5,7 @@ Examples:
     python -m generators list
     python -m generators render --track cobalt_lattice
     python -m generators render --all-new --workers 6
-    python -m generators render --track vibe_coding --duration 20
+    python -m generators render --track vibe_coding
     python -m generators covers --only-missing
     python -m generators tracks-json
     python -m generators verify --report reports/render-report.md

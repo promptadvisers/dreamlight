@@ -1,5 +1,5 @@
 """
-Unified synthesis engines for all 25 Dreamlight tracks.
+Unified synthesis engines for all 26 Dreamlight tracks.
 
 Supports:
   - BinauralFocusEngine ("suite")

@@ -8,6 +8,7 @@ let toastTimeout, hoveredMode, focusedMode, portalFlight, bloomFrame = null;
 let zenIdle, dimmed = false;
 const DIM_EVENTS = ["pointerdown", "touchstart", "keydown"];
 let renderedTrack = null, renderedPlaying = null;
+let stagedPlaying = null; // play state the scene loop was last synced to
 const libraryOrder = new Map();
 const connections = window.desktopConnections || null;
 const autoplayBridge = window.desktopAutoplay || null;
@@ -330,7 +331,9 @@ function syncArt() {
   canvas.hidden = scene !== "signal";
   $("signalTools").hidden = scene !== "signal" || zen;
   const playingSlot = view === "start" ? $("modeGrid").querySelector(`[data-mode="${startMode.key}"] .art-slot`)
-    : view === "activities" ? environmentArt : view === "player" && scene === "scene" ? heroArt : null;
+    // In the player the scene loop only runs while music is playing; paused or not started shows the still.
+    : view === "activities" ? environmentArt : view === "player" && scene === "scene" && state.isPlaying ? heroArt : null;
+  stagedPlaying = state.isPlaying;
   motion.selectStage(playingSlot, view === "start");
   if (windowVisible && !remoteVisible) syncVisualizer();
   syncBloom();
@@ -1160,6 +1163,7 @@ playback.addEventListener("state", () => {
     renderedPlaying = state.isPlaying;
     markLibrary();
   }
+  if (stagedPlaying !== state.isPlaying) syncArt(); // pause or resume the scene loop with the music
 });
 playback.addEventListener("clock", renderClock);
 playback.addEventListener("position", renderPosition);

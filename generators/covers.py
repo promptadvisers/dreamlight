@@ -2,7 +2,7 @@
 Minimalist 512x512 studio cover art generator driven by generators/catalog.py.
 
 Matches the dark-obsidian + dual-aurora + glowing/crisp geometric motif + stardust
-aesthetic across all 25 Dreamlight sessions.
+aesthetic across all 26 Dreamlight sessions.
 """
 
 from __future__ import annotations

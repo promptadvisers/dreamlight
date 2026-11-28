@@ -1,5 +1,5 @@
 """
-Single source of truth for all 25 Dreamlight tracks.
+Single source of truth for all 26 Dreamlight tracks.
 
 Defines metadata, musical key, tempo, brainwave band, binaural carriers,
 color palette, cover motif, per-track visual identity, and full synthesis
@@ -1428,11 +1428,11 @@ TRACKS: list[dict[str, Any]] = [
         },
     },
     # =========================================================================
-    # BUILD MOOD: short instrumental preview (render with --duration 20)
+    # BUILD MOOD: plucked high-beta hour for shipping (--duration 20 renders a quick audition)
     # =========================================================================
     {
         "slug": "vibe_coding",
-        "filename": "26_vibe_coding_beta_18hz_preview.mp3",
+        "filename": "26_vibe_coding_beta_18hz_1hr.mp3",
         "cover": "covers/vibe_coding.png",
         "coverLoop": "covers/loops/vibe_coding.mp4",
         "title": "Vibe Coding",
@@ -1446,11 +1446,10 @@ TRACKS: list[dict[str, Any]] = [
         "binauralR": 218.0,
         "bpm": 112,
         "key": "D Dorian",
-        "description": "Crisp plucked arpeggios over light hats and a soft kick, with an 18 Hz beta difference for building. A 20-second preview.",
+        "description": "Crisp plucked arpeggios over light hats and a soft kick, with an 18 Hz beta difference for building. Five movements that open up, settle into deep focus, then push to ship.",
         "palette": ["#A7E8A1", "#F59E6C", "#F5F1E4"],
         "cover_motif": "hex",
-        "movementsCount": 1,
-        "preview": True,
+        "movementsCount": 5,
         "visual": {
             "archetype": "synapse_grid",
             "motionSpeed": 1.22,
@@ -1467,11 +1466,36 @@ TRACKS: list[dict[str, Any]] = [
             "binaural_gain": 0.046, "am_hz": 18.0, "am_depth": 0.16,
             "reverb_dur": 2.2, "reverb_bright": 1.25, "seed": 2618,
             "movements": [
+                # 1. Warm up
                 {"pad_brightness": 0.60, "arp_density": 0.92, "mod_scale": 1.0,
                  "chords": [(38, [50, 57, 60, 64, 65], [62, 64, 65, 69, 71, 72, 76]),  # Dm9
                             (43, [55, 59, 62, 64, 69], [62, 64, 67, 69, 71, 74, 76]),  # G6/9
                             (36, [48, 55, 59, 62, 64], [60, 62, 64, 67, 71, 72, 76]),  # Cmaj9
                             (45, [57, 60, 64, 67, 71], [60, 64, 67, 69, 71, 72, 76])]},# Am9
+                # 2. Flow
+                {"pad_brightness": 0.70, "arp_density": 0.96, "mod_scale": 1.04,
+                 "chords": [(41, [53, 57, 60, 64, 67], [60, 64, 65, 67, 69, 72, 76]),  # Fmaj9
+                            (43, [55, 59, 62, 64, 69], [62, 64, 67, 69, 71, 74, 76]),  # G6/9
+                            (40, [52, 57, 59, 62, 67], [62, 64, 67, 69, 71, 74, 76]),  # Em11
+                            (38, [50, 57, 60, 64, 65], [62, 64, 65, 69, 71, 72, 76])]},# Dm9
+                # 3. Deep focus
+                {"pad_brightness": 0.54, "arp_density": 0.78, "mod_scale": 0.94,
+                 "chords": [(45, [57, 60, 64, 67, 71], [60, 64, 67, 69, 71, 72, 76]),  # Am9
+                            (36, [48, 55, 59, 62, 64], [60, 62, 64, 67, 71, 72, 76]),  # Cmaj9
+                            (38, [50, 55, 57, 60, 65], [62, 64, 65, 67, 69, 72, 74]),  # Dm11
+                            (43, [55, 60, 62, 65, 69], [62, 65, 67, 69, 72, 74, 77])]},# G9sus
+                # 4. Ship it
+                {"pad_brightness": 0.76, "arp_density": 0.96, "mod_scale": 1.06,
+                 "chords": [(36, [48, 55, 59, 62, 64], [60, 62, 64, 67, 71, 72, 76]),  # Cmaj9
+                            (43, [55, 59, 62, 64, 69], [62, 64, 67, 69, 71, 74, 76]),  # G6/9
+                            (38, [50, 57, 60, 64, 65], [62, 64, 65, 69, 71, 72, 76]),  # Dm9
+                            (41, [53, 57, 60, 64, 71], [60, 64, 65, 69, 71, 72, 76])]},# Fmaj7#11
+                # 5. Wrap up
+                {"pad_brightness": 0.62, "arp_density": 0.86, "mod_scale": 0.98,
+                 "chords": [(38, [50, 57, 60, 64, 65], [62, 64, 65, 69, 71, 72, 76]),  # Dm9
+                            (43, [55, 59, 62, 64, 69], [62, 64, 67, 69, 71, 74, 76]),  # G6/9
+                            (36, [48, 55, 59, 62, 64], [60, 62, 64, 67, 71, 72, 76]),  # Cmaj9
+                            (38, [50, 55, 57, 60, 65], [62, 64, 65, 67, 69, 72, 74])]},# Dm11
             ],
         },
     },

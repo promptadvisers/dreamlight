@@ -23,7 +23,7 @@ Claude caps each uploaded file at 20 MB and each artifact version at 256 MB, plu
 Publishing goes through Claude's artifact tools, for example from Claude Code with the Claude artifacts connector turned on. Ask it something like this.
 
 ```text
-Publish the folder claude-artifact/dist as a Claude artifact called Dreamlight. Keep index.html as the entry page. The 25 audio files will not all fit in one version, so upload the ones that don't fit as assets and point their "url" fields in tracks.json at the asset links. Then give me the artifact link.
+Publish the folder claude-artifact/dist as a Claude artifact called Dreamlight. Keep index.html as the entry page. The 26 audio files will not all fit in one version, so upload the ones that don't fit as assets and point their "url" fields in tracks.json at the asset links. Then give me the artifact link.
 ```
 
 Open the link in Claude Desktop, then choose **Install as app** from the artifact's menu. It opens in its own window.

@@ -4,7 +4,7 @@
 
 <p align="center">
   <b>Free, open-source focus music.</b> Pick what you're doing and the music starts.<br>
-  25 one-hour tracks made entirely with Python · motion art for every mood · web, phone, Mac, Windows and Claude.
+  26 one-hour tracks made entirely with Python · motion art for every mood · web, phone, Mac, Windows and Claude.
 </p>
 
 <p align="center">
@@ -65,8 +65,8 @@ Prefer to do it by hand? Every step is below.
 
 ## What's inside
 
-- **25 one-hour tracks**, rendered by the Python in [`generators/`](generators/). No samples, no audio loops, no outside audio, so the music is royalty-free and yours to use.
-- **14 activities** across Focus, Relax, Sleep and Meditate. Deep work, Morning coffee, Study with 25/5 intervals, Power nap with a gentle wake, Breathwork with a breath pacer, and more.
+- **26 one-hour tracks**, rendered by the Python in [`generators/`](generators/). No samples, no audio loops, no outside audio, so the music is royalty-free and yours to use.
+- **15 activities** across Focus, Relax, Sleep, Meditate and Build. Deep work, Vibe Coding, Morning coffee, Study with 25/5 intervals, Power nap with a gentle wake, Breathwork with a breath pacer, and more.
 - **Motion art for every mood.** Each activity, mode and track has its own seamless video loop, plus a live "Signal" visualizer that reacts to the music.
 - **Ambience on top.** Rain, ocean and vinyl crackle, synthesized live in your browser.
 - **A real desktop app for Mac and Windows.** A remote in the menu bar or system tray, a countdown on the Dock or taskbar icon, a global play/pause shortcut, Open at login, and it plays with Wi‑Fi off.
@@ -92,7 +92,7 @@ Prefer to do it by hand? Every step is below.
 
 ```bash
 git clone https://github.com/promptadvisers/dreamlight && cd dreamlight
-python3 get_music.py              # downloads the 25 tracks (2.2 GB) into web/audio
+python3 get_music.py              # downloads the 26 tracks (2.2 GB) into web/audio
 python3 server.py 8787            # then open http://localhost:8787
 ```
 
@@ -187,7 +187,7 @@ Every track is code that writes the sound wave by wave, one hour at a time.
 Faster pulses suit focus and slower ones suit rest and sleep.
 
 <details>
-<summary><b>All 25 tracks</b></summary>
+<summary><b>All 26 tracks</b></summary>
 
 | Track | Beat | Sound |
 |---|---|---|
@@ -197,6 +197,7 @@ Faster pulses suit focus and slower ones suit rest and sleep.
 | Kinetic Forge | 24 Hz High-Beta | High-Beta Rhythmic Drive |
 | Aurora Ascent | 20 Hz High-Beta | Morning Launch & Energy |
 | Solar Flare | 18 Hz High-Beta | Peak Momentum Sprint |
+| Vibe Coding | 18 Hz High-Beta | Crisp Plucks for Shipping |
 | Quartz Engine | 17 Hz Mid-Beta | Systems Thinking & Execution |
 | Dreamlight Focus | 16 Hz Beta | Deep Work & Concentration |
 | Obsidian Pulse | 15 Hz Mid-Beta | Deep Work Sprint |
@@ -225,7 +226,7 @@ Instead of downloading them, you can make every track on your own machine. You n
 
 ```bash
 pip install -r requirements.txt
-python3 -m generators list                                    # all 25 tracks
+python3 -m generators list                                    # all 26 tracks
 python3 -m generators render --track dreamlight               # one track, one hour
 python3 -m generators render --track saffron_sanctuary --duration 30 --output /tmp/preview.mp3
 python3 -m generators verify --report reports/render-report.md
@@ -278,7 +279,7 @@ Everything here was built with AI, and the prompts are in [`prompts/`](prompts/)
 ```text
 dreamlight/
 ├── web/                 The player. Plain HTML, CSS and JavaScript, no build step
-│   ├── tracks.json      The 25 tracks (generated from generators/catalog.py)
+│   ├── tracks.json      The 26 tracks (generated from generators/catalog.py)
 │   ├── covers/          Cover art and the seamless cover loops
 │   ├── motion/          Mode and activity art and loops
 │   └── audio/           The MP3s (downloaded or rendered, not in git)
